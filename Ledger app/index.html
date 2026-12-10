@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Privacy: the app may only load its own files. No outside servers, no analytics, no fonts, no uploads. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ledger">
+<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>Ledger</title>
+</head>
+<body>
+  <!-- Lock screen: shown until the passcode decrypts your data -->
+  <section id="lock" class="lock" aria-label="Locked">
+    <div class="lock-top">
+      <img class="brand" src="icons/icon-192.png" alt="">
+      <h1 id="lockTitle">Ledger</h1>
+      <p id="lockMsg" class="lock-msg">&nbsp;</p>
+      <div id="dots" class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="pad" class="pad"></div>
+    <p id="lockNote" class="lock-note"></p>
+  </section>
+
+  <!-- App (filled in after unlock) -->
+  <div id="app" class="app" hidden>
+    <main id="main"></main>
+    <nav class="tabs" aria-label="Sections">
+      <button data-tab="home" class="tab"><span class="ti ti-home"></span>Home</button>
+      <button data-tab="activity" class="tab"><span class="ti ti-list"></span>Activity</button>
+      <button id="fab" class="fab" aria-label="Add spending"><span>+</span></button>
+      <button data-tab="trends" class="tab"><span class="ti ti-chart"></span>Trends</button>
+      <button data-tab="goals" class="tab"><span class="ti ti-goal"></span>Goals</button>
+    </nav>
+  </div>
+
+  <div id="sheetHost"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Covers the screen whenever the app goes to the background, so nothing shows in the app switcher -->
+  <div id="cover" class="cover" hidden><img class="brand" src="icons/icon-192.png" alt=""></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
